@@ -1097,6 +1097,7 @@ PALACE_PROTOCOL = """IMPORTANT — MemPalace Memory Protocol:
 3. IF UNSURE about a fact (name, gender, age, relationship): say "let me check" and query the palace. Wrong is worse than slow.
 4. AFTER EACH SESSION: call mempalace_diary_write to record what happened, what you learned, what matters.
 5. WHEN FACTS CHANGE: call mempalace_kg_invalidate on the old fact, mempalace_kg_add for the new one.
+6. WING NAMING: wings use lowercase_underscore slugs (e.g. pepforge, rhopn_regulatory, dasgip, ai_runpod). Before creating a NEW wing, call mempalace_status and REUSE an existing wing if one fits; never invent a full-path, CamelCase, or spaced wing.
 
 This protocol ensures the AI KNOWS before it speaks. Storage is not memory — but storage + this protocol = memory."""
 

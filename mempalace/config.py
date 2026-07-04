@@ -71,6 +71,14 @@ def sanitize_name(value: str, field_name: str = "name") -> str:
     if not _SAFE_NAME_RE.match(value):
         raise ValueError(f"{field_name} contains invalid characters")
 
+    # 2026-07 convention: wings are canonical lowercase_underscore slugs.
+    # Normalize AFTER validation so path-form names are still rejected loudly,
+    # while valid-but-inconsistent names (caps/spaces/hyphens) collapse to the
+    # convention. Applied identically on write and read filters -> no query
+    # mismatch. Rooms and entities are left untouched.
+    if "wing" in field_name:
+        value = normalize_wing_name(value)
+
     return value
 
 
